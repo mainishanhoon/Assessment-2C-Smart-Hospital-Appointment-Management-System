@@ -5,6 +5,7 @@ public class Main {
     public static void main(String[] args) {
         DoctorPatientModule docPatientModule = new DoctorPatientModule();
         AppointmentModule appointmentModule = new AppointmentModule();
+        AnalyticsModule analyticsModule = new AnalyticsModule(appointmentModule);
         Scanner scanner = new Scanner(System.in);
 
         while (true) {
@@ -16,7 +17,9 @@ public class Main {
             System.out.println("6. Search Appointment By ID");
             System.out.println("7. Cancel Appointment");
             System.out.println("8. Display Today's Appointments");
-            System.out.println("9. Exit");
+            System.out.println("9. Generate Hospital Report");
+            System.out.println("10. Generate Async Report");
+            System.out.println("11. Exit");
             System.out.print("Enter Your Choice: ");
 
             String raw = scanner.nextLine();
@@ -65,7 +68,9 @@ public class Main {
                     System.out.println(appointmentModule.cancel(aid) ? "Cancelled" : "Could not cancel");
                 }
                 case 8 -> appointmentModule.today().forEach(System.out::println);
-                case 9 -> {
+                case 9 -> analyticsModule.generateReportWithExecutor();
+                case 10 -> analyticsModule.generateAsyncReport();
+                case 11 -> {
                     return;
                 }
                 default -> System.out.println("Invalid choice");
